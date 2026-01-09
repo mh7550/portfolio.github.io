@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahdi Hassanali - Physics & Mathematics Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0f14;
+            --bg-secondary: #0f1419;
+            --bg-card: #16202b;
+            --text-primary: #e6f1ff;
+            --text-secondary: #8892b0;
+            --accent: #00d4ff;
+            --accent-dim: #0099cc;
+            --accent-bright: #64ffda;
+            --border: rgba(0, 212, 255, 0.2);
+            --math: #4dd0e1;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(100, 255, 218, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 4rem 0 6rem;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            text-align: center;
+        }
+
+        .header-content {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-meta span::before {
+            content: '→';
+            color: var(--accent);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 15, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav > ul > li {
+            position: relative;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+            display: block;
+            padding: 0.5rem 0;
+        }
+
+        nav > ul > li > a {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-bright);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown styling */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .dropdown-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--text-secondary);
+        }
+
+        .dropdown-menu a:hover {
+            color: var(--accent-bright);
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .dropdown-menu a::after {
+            display: none;
+        }
+
+        /* Dropdown indicator */
+        .dropdown > a::before {
+            content: '▼';
+            font-size: 0.6rem;
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        /* Section styling */
+        section {
+            padding: 6rem 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-intro {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        /* Project cards */
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .project-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-type {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-bright);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .project-citation {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        .project-abstract {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .project-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .highlight-item {
+            padding: 1.5rem;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .highlight-item h4 {
+            color: var(--accent-bright);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .highlight-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Math formulas */
+        .math-formula {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--math);
+            background: rgba(77, 208, 225, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--accent-bright);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent-bright);
+        }
+
+        /* Skills grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .skill-item h4 {
+            color: var(--accent-bright);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-bright);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav > ul > li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                margin-top: 0.5rem;
+                display: none;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                padding: 0;
+            }
+
+            .dropdown:hover .dropdown-menu,
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-menu li {
+                border-bottom: none;
+            }
+
+            .dropdown-menu a {
+                padding: 0.3rem 1rem;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .project-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Mahdi Hassanali</h1>
+                <p class="subtitle">Physics & Mathematics at NYU | 2x NASA L'SPACE Intern | Aspiring Quantum Research Scientist | Publications in Quantum Mechanics, and Mathematics | Current Research in Inflation and Primordial Non-Gaussianity</p>
+                <div class="header-meta">
+                    <span>New York University</span>
+                    <span>Physics Major, Mathematics Minor</span>
+                    <span>Expected Graduation: May 2028</span>
+                    <span>mh7550@nyu.edu</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#current-research">Current Research</a></li>
+                <li class="dropdown">
+                    <a href="#publications">Publications</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#quantum">Quantum Perception Theory</a></li>
+                        <li><a href="#division">Integer Division: Sadiq Formulas</a></li>
+                        <li><a href="#torque">Torque Inefficiency Framework</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#nasa">NASA Projects</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#prometheus">Project Prometheus</a></li>
+                    </ul>
+                </li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="overview">
+            <div class="container">
+                <h2>Research Overview</h2>
+                <p class="section-intro">
+                    This portfolio presents research contributions spanning applied space science mission design, 
+                    quantum foundations, computational mathematics, and classical mechanics. The works demonstrate 
+                    a consistent approach to foundational problems through rigorous mathematical formulation, 
+                    interdisciplinary synthesis, and innovative analytical frameworks.
+                </p>
+
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h4>NASA Projects</h4>
+                        <p>NASA L'SPACE Mission Design, Astrobiology, Planetary Science</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Quantum Physics</h4>
+                        <p>Quantum Foundations, Wave-Particle Duality, Measurement Theory</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Mathematics</h4>
+                        <p>Number Theory, Computational Analysis, Mathematical Formulation</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Cosmology</h4>
+                        <p>Primordial Non-Gaussianity, Line Intensity Mapping, Fisher Forecasting</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nasa">
+            <div class="container">
+                <h2>NASA Projects</h2>
+                <p class="section-intro">
+                    Applied space science mission design and astrobiology research conducted through 
+                    NASA's L'SPACE Mission Concept Academy program, focusing on Mars exploration and 
+                    the search for biosignatures in subsurface environments.
+                </p>
+            </div>
+        </section>
+
+        <section id="prometheus" class="reveal">
+            <div class="container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>Astrobiologist Science Report</h3>
+                            <span class="project-type">NASA L'SPACE MCA • Fall 2025</span>
+                        </div>
+                    </div>
+
+                    <p class="project-abstract">
+                        Comprehensive astrobiology science plan for a Mars cave exploration mission targeting 
+                        the Arsia Chasmata region. As mission astrobiologists, developed the scientific framework 
+                        addressing NASA's Decadal Survey Question 11 (Search for Life Elsewhere) and Moon to Mars 
+                        Objective MI-4 (Mars ISRU Capabilities). The Courage rover explores eight cave systems, 
+                        collecting 72 organic analyses using SHERLOC, REMS, and Navcam to characterize habitability 
+                        and search for biosignatures.
+                    </p>
+
+                    <div class="project-highlights">
+                        <div class="highlight-item">
+                            <h4>Mission Scope</h4>
+                            <p>8 caves × 3 locations × 3 depths = 72 total sample analyses with dual-mode spectroscopy</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Key Innovation</h4>
+                            <p>Systematic depth-based sampling strategy for organic preservation correlation</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Instruments</h4>
+                            <p>SHERLOC (organics), REMS (environment), Navcam (terrain mapping)</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Detection Targets</h4>
+                            <p>CH₄, PAHs, amino acids, fatty acids, kerogen - targeting biosignatures</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn">View Full Report</a>
+                        <a href="#" class="btn btn-secondary" style="margin-left: 1rem;">Technical Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="current-research">
+            <div class="container">
+                <h2>Current Research</h2>
+                <p class="section-intro">
+                    Ongoing cosmology research with Professor Anthony Pullen at NYU, focusing on constraining 
+                    inflation models through multi-tracer line intensity mapping observations of primordial 
+                    non-Gaussianity.
+                </p>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>Constraining Primordial Non-Gaussianity with Multi-Tracer Line Intensity Mapping</h3>
+                            <span class="project-type">In Progress • January–May 2026</span>
+                        </div>
+                    </div>
+
+                    <p class="project-abstract">
+                        This research quantifies how well multi-tracer line intensity mapping can constrain three 
+                        shapes of primordial non-Gaussianity—local, equilateral, and orthogonal—each encoding 
+                        fundamentally different inflation mechanisms. Using analytical Fisher forecasting, I compute 
+                        sensitivity for realistic surveys (EXCLAIM, SPHEREx) and establish the multi-tracer advantage 
+                        for each shape, determining which inflation models can be tested by upcoming missions.
+                    </p>
+
+                    <div class="project-highlights">
+                        <div class="highlight-item">
+                            <h4>Research Question</h4>
+                            <p>How does multi-tracer advantage differ between shapes due to their different scale dependencies?</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Methodology</h4>
+                            <p>Analytical Fisher information forecasting with scale-dependent bias functions for each shape</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Key Innovation</h4>
+                            <p>First systematic quantification of shape-dependent multi-tracer improvements</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Expected Impact</h4>
+                            <p>σ(f<sub>NL</sub><sup>local</sup>) ∼ 1-2 competitive with galaxy surveys; optimization guidance for missions</p>
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--accent-bright); margin-top: 2rem; margin-bottom: 1rem;">Theoretical Background</h4>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--text-primary);">The Physics of Inflation</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8;">
+                            In the first 10<sup>-36</sup> seconds after the Big Bang, cosmic inflation drove exponential 
+                            expansion, stretching quantum fluctuations to cosmological scales. These fluctuations seeded 
+                            all cosmic structure. The simplest single-field slow-roll inflation predicts nearly Gaussian 
+                            fluctuations (<span class="math-formula">f<sub>NL</sub> ∼ 0.01</span>), but more complex physics 
+                            generates observable non-Gaussianity with different "shapes" in momentum space.
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--text-primary);">Three Shapes, Three Mechanisms</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8;">
+                            <strong>Local non-Gaussianity</strong> (<span class="math-formula">f<sub>NL</sub><sup>local</sup> ∼ 5-10</span>) 
+                            arises in multi-field inflation where superhorizon correlations create squeezed triangle 
+                            configurations. Its <span class="math-formula">1/k²</span> scale-dependent bias provides 
+                            enormous leverage on large scales.
+                        </p>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8;">
+                            <strong>Equilateral non-Gaussianity</strong> (<span class="math-formula">f<sub>NL</sub><sup>equil</sup> ∼ -100</span>) 
+                            occurs in models with reduced sound speed like DBI inflation, where the relationship 
+                            <span class="math-formula">f<sub>NL</sub><sup>equil</sup> ∼ -1/c<sub>s</sub>²</span> directly 
+                            reveals the inflaton's kinetic structure. Peaks for equilateral triangles with weaker scale dependence.
+                        </p>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8;">
+                            <strong>Orthogonal non-Gaussianity</strong> emerges from higher-derivative terms, showing 
+                            intermediate behavior. Provides a complete basis ensuring tests aren't contaminated by other forms.
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--text-primary);">Line Intensity Mapping Advantage</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8;">
+                            LIM measures aggregate emission (CO, [CII]) across large volumes without resolving individual 
+                            galaxies, naturally accessing the very large scales (<span class="math-formula">k ∼ 0.001-0.02 h/Mpc</span>) 
+                            where local non-Gaussianity's <span class="math-formula">1/k²</span> signal dominates. 
+                            Multi-tracer observations provide noise-free cross-correlations that break degeneracies, with 
+                            different baseline biases responding differently to f<sub>NL</sub>.
+                        </p>
+                    </div>
+
+                    <h4 style="color: var(--accent-bright); margin-top: 2rem; margin-bottom: 1rem;">Research Approach</h4>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--text-primary);">Fisher Information Framework</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8;">
+                            Using analytical Fisher forecasting, I compute how well survey parameters can be measured 
+                            given expected signal and noise. The Fisher information 
+                            <span class="math-formula">F<sub>θθ</sub> = Σ<sub>k</sub> (1/σ²(k)) (∂P/∂θ)² N<sub>modes</sub></span> 
+                            gives forecasted uncertainty <span class="math-formula">σ(θ) = 1/√F<sub>θθ</sub></span>.
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--text-primary);">Seven-Step Methodology</strong>
+                        <ol style="color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.8; margin-left: 1.5rem;">
+                            <li>Implement scale-dependent bias functions for all three shapes</li>
+                            <li>Model EXCLAIM and SPHEREx survey specifications and noise</li>
+                            <li>Compute single-tracer Fisher information (CO only) for each shape</li>
+                            <li>Compute multi-tracer Fisher (CO + [CII]) leveraging noise-free cross-correlations</li>
+                            <li>Explore parameter space: survey area, redshift, integration time, baseline biases</li>
+                            <li>Construct joint 3×3 Fisher matrix to assess shape distinguishability</li>
+                            <li>Create inflation model maps overlaying constraint ellipses</li>
+                        </ol>
+                    </div>
+
+                    <h4 style="color: var(--accent-bright); margin-top: 2rem; margin-bottom: 1rem;">Key Research Questions</h4>
+                    
+                    <div class="project-highlights" style="margin-top: 1rem;">
+                        <div class="highlight-item">
+                            <h4>Sensitivity to Each Shape</h4>
+                            <p>Compute σ(f<sub>NL</sub>) for local, equilateral, and orthogonal from realistic LIM surveys</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Multi-Tracer Improvement</h4>
+                            <p>Quantify improvement factors R<sub>X</sub> = σ<sub>single</sub>/σ<sub>multi</sub> for each shape</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Model Distinguishability</h4>
+                            <p>Determine which inflation models (multi-field, DBI, curvaton) can be tested or ruled out</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Scale Dependence</h4>
+                            <p>Why does local's 1/k² bias create larger multi-tracer advantage than equilateral's weak dependence?</p>
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--accent-bright); margin-top: 2rem; margin-bottom: 1rem;">Expected Outcomes</h4>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <p style="color: var(--text-secondary); line-height: 1.8;">
+                            <strong style="color: var(--text-primary);">Competitive constraints:</strong> Multi-tracer LIM 
+                            achieves <span class="math-formula">σ(f<sub>NL</sub><sup>local</sup>) ∼ 1-2</span> for SPHEREx 
+                            (competitive with DESI, Euclid), <span class="math-formula">σ(f<sub>NL</sub><sup>equil</sup>) ∼ 20-40</span> 
+                            (weaker than CMB but complementary), and <span class="math-formula">σ(f<sub>NL</sub><sup>ortho</sup>) ∼ 10-20</span>.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 0.5rem;">
+                            <strong style="color: var(--text-primary);">Shape-dependent improvement:</strong> Local shows 
+                            largest multi-tracer gain (R<sub>local</sub> ∼ 1.5-2.0) due to strong scale dependence, equilateral 
+                            modest (R<sub>equil</sub> ∼ 1.1-1.3), orthogonal intermediate (R<sub>ortho</sub> ∼ 1.3-1.5).
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 0.5rem;">
+                            <strong style="color: var(--text-primary);">Model testability:</strong> Multi-field inflation 
+                            (f<sub>NL</sub><sup>local</sup> ∼ 5-10) distinguishable from single-field at ~3σ. Combined with 
+                            CMB and galaxy surveys, comprehensive tests of inflation model space become possible.
+                        </p>
+                    </div>
+
+                    <h4 style="color: var(--accent-bright); margin-top: 2rem; margin-bottom: 1rem;">Timeline & Publication</h4>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <p style="color: var(--text-secondary); line-height: 1.8;">
+                            <strong>Duration:</strong> January–May 2026 (17 weeks)<br>
+                            <strong>Phase 1 (Weeks 1-4):</strong> Theory mastery and derivations<br>
+                            <strong>Phase 2 (Weeks 5-10):</strong> Calculations and forecasts<br>
+                            <strong>Phase 3 (Weeks 11-12):</strong> Mission-specific applications<br>
+                            <strong>Phase 4 (Weeks 13-17):</strong> Writing and publication preparation<br>
+                            <strong>Target journals:</strong> JCAP, PRD, ApJ, or MNRAS
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn">Research Proposal PDF</a>
+                        <a href="#" class="btn btn-secondary" style="margin-left: 1rem;">Advisor: Prof. Anthony Pullen</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="publications">
+            <div class="container">
+                <h2>Publications</h2>
+                <p class="section-intro">
+                    Peer-reviewed publications and research manuscripts spanning quantum foundations, 
+                    computational mathematics, and classical mechanics. Each work addresses foundational 
+                    problems through rigorous mathematical formulation and innovative analytical frameworks.
+                </p>
+            </div>
+        </section>
+
+        <section id="quantum" class="reveal">
+            <div class="container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>Quantum Perception Theory</h3>
+                            <span class="project-type">Published Research • 2025</span>
+                        </div>
+                    </div>
+
+                    <p class="project-citation">
+                        Hassanali, M. (2025). Quantum Perception Theory. International Journal of Quantum Foundations, 11, 336–345.
+                    </p>
+
+                    <p class="project-abstract">
+                        Introduces a novel interpretive framework integrating principles of human cognition and 
+                        classical logic to explain wave-particle duality through logical constraints on observer 
+                        perception. Rather than attributing interference disappearance to physical disturbance, 
+                        the theory posits that quantum behavior is shaped by logical constraints governing what 
+                        an observer can perceive without contradiction.
+                    </p>
+
+                    <div class="project-highlights">
+                        <div class="highlight-item">
+                            <h4>Core Principle</h4>
+                            <p>Logical implication <span class="math-formula">P ⇒ Q</span> where accessibility of path info restricts interference observability</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Mathematical Framework</h4>
+                            <p>Englert's relation: <span class="math-formula">P² + V² = 1</span> expressing wave-particle trade-off</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Key Innovation</h4>
+                            <p>Reframes collapse as cognitive-logical boundary rather than physical mechanism</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Testable Prediction</h4>
+                            <p>Graded path information should proportionally degrade interference visibility</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn">Read Publication</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="division" class="reveal">
+            <div class="container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>A Novel Approach to Integer Division</h3>
+                            <span class="project-type">Published Research • 2025</span>
+                        </div>
+                    </div>
+
+                    <p class="project-citation">
+                        Hassanali, M. (2025). A Novel Approach to Integer Division: The Sadiq Formulas. Computational Mathematics eJournal.
+                    </p>
+
+                    <p class="project-abstract">
+                        Presents a novel mathematical formulation for expressing integer division in terms of 
+                        factorization and differences. The Sadiq Formulas establish relationships between integer 
+                        quotients, divisors, and factored components, offering alternative pathways for division 
+                        operations with applications in computational efficiency and number theory.
+                    </p>
+
+                    <div class="project-highlights">
+                        <div class="highlight-item">
+                            <h4>Formula 1 (m ≠ j)</h4>
+                            <p><span class="math-formula">k = (a/m - a/j)/(j - m)</span></p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Formula 2 (m = j)</h4>
+                            <p><span class="math-formula">k = (a/p + a/p)/(2p)</span></p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Proof Method</h4>
+                            <p>Mathematical induction establishing universal validity across integer domain</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Named In Honor</h4>
+                            <p>Jaffer as-Sadiq, descendant of Prophet Muhammad, contributor to mathematics</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn">Read Publication</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="torque" class="reveal">
+            <div class="container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h3>A Dot-Product Framework for Torque Inefficiency</h3>
+                            <span class="project-type">Research Paper • 2025</span>
+                        </div>
+                    </div>
+
+                    <p class="project-citation">
+                        Hassanali, M. (2025). A Dot-Product Framework for Quantifying Inefficiency in Applying Force to Produce Torque. Unpublished manuscript.
+                    </p>
+
+                    <p class="project-abstract">
+                        Rigorous mathematical framework quantifying inefficiency in applying force to produce torque. 
+                        While torque is traditionally understood through cross product <span class="math-formula">τ = r × F</span>, 
+                        this work introduces complementary dot-product formulation directly quantifying the proportion 
+                        of force aligned along the lever arm—the component contributing nothing to rotation.
+                    </p>
+
+                    <div class="project-highlights">
+                        <div class="highlight-item">
+                            <h4>Inefficiency Index</h4>
+                            <p><span class="math-formula">I(r,F) = |r·F|/(‖r‖‖F‖) = |cos θ|</span></p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Range</h4>
+                            <p>Dimensionless index: 0 (perfect efficiency at θ=90°) to 1 (complete inefficiency)</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Geometric Interpretation</h4>
+                            <p>Inefficiency equals fraction of input distance lost along lever arm</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Applications</h4>
+                            <p>Mechanical design, robotics, biomechanics optimization</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn">View Research Paper</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="reveal">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p class="section-intro">
+                    Interested in collaboration or have questions about my research? I'd love to hear from you.
+                </p>
+
+                <div class="project-card" style="text-align: center;">
+                    <h3 style="margin-bottom: 1.5rem;">Contact Information</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+                        <p><strong>Email:</strong> mh7550@nyu.edu</p>
+                        <p><strong>Institution:</strong> New York University</p>
+                        <p><strong>Department:</strong> Physics (Major), Mathematics (Minor)</p>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <a href="mailto:mh7550@nyu.edu" class="btn">Send Email</a>
+                        <a href="#" class="btn btn-secondary" style="margin-left: 1rem;">Download CV</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#overview">Overview</a>
+                <a href="#current-research">Current Research</a>
+                <a href="#publications">Publications</a>
+                <a href="#nasa">NASA Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>&copy; 2025 Mahdi Hassanali. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Physics Major, Mathematics Minor • New York University</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile dropdown toggle
+        if (window.innerWidth <= 768) {
+            document.querySelectorAll('.dropdown > a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('active');
+                });
+            });
+        }
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight * 0.85) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = 'var(--text-secondary)';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--accent-bright)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
